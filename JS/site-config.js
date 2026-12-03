@@ -21,13 +21,13 @@ window.SAVE_NUTE_CONFIG = {
 
   // PLACEHOLDER: Enter a verified total raised.
   // Keep null until contribution records are available.
-  raisedAmount: 500,
+  raisedAmount: 5000,
 
   // DONATION PLATFORMS
   fundraising: {
     gofundme: {
       name: "GoFundMe",
-      url: "",
+      url: "https://gofundme.com/SaveNute",
       qr: "Images/gofundme.svg",
       enabled: true,
     },
@@ -41,7 +41,7 @@ window.SAVE_NUTE_CONFIG = {
 
     paypal: {
       name: "PayPal",
-      url: "",
+      url: "https://paypal.me/SaveNute",
       qr: "Images/paypal.svg",
       enabled: true,
     },

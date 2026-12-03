@@ -703,7 +703,7 @@ p {
 
   .student-scroll-section {
     background: var(--purple);
-    padding: 65px 0 45px;
+    padding: 60px 0 40px;
     overflow: hidden;
     color: white;
   }
@@ -721,7 +721,7 @@ p {
 
   .student-scroll-heading h2 {
     color: white;
-    margin: 8px 0 0;
+    margin-top: 8px;
   }
 
   .student-scroll {
@@ -731,22 +731,26 @@ p {
 
   .student-scroll-track {
     display: flex;
+    flex-wrap: nowrap;
     width: max-content;
-    animation: student-scroll-animation 55s linear infinite;
+    will-change: transform;
+    animation: student-scroll-animation 35s linear infinite;
   }
 
   .student-scroll-group {
     display: flex;
-    flex-shrink: 0;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
     gap: 20px;
     padding-right: 20px;
   }
 
   .student-scroll-card {
-    position: relative;
+    box-sizing: border-box;
     width: 340px;
     min-height: 190px;
     padding: 28px;
+    flex: 0 0 340px;
     background: var(--purple2);
     border: 1px solid rgba(232, 185, 79, 0.4);
     display: flex;
@@ -777,6 +781,20 @@ p {
     text-transform: uppercase;
   }
 
+  .student-scroll-track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes student-scroll-animation {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
   .student-scroll-footer {
     text-align: center;
     margin-top: 30px;
@@ -786,32 +804,6 @@ p {
     color: var(--gold);
   }
 
-  .student-scroll-track:hover {
-    animation-play-state: paused;
-  }
-
-  @keyframes student-scroll-animation {
-    from {
-      transform: translateX(0);
-    }
-
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  /* Accessibility: stop animation when reduced motion is requested. */
-  @media (prefers-reduced-motion: reduce) {
-    .student-scroll-track {
-      animation: none;
-    }
-
-    .student-scroll {
-      overflow-x: auto;
-    }
-  }
-
-  /* Mobile adjustments */
   @media (max-width: 780px) {
     .student-scroll-section {
       padding: 45px 0 35px;
@@ -819,12 +811,25 @@ p {
 
     .student-scroll-card {
       width: 280px;
+      flex-basis: 280px;
       min-height: 170px;
       padding: 22px;
     }
 
     .student-scroll-card p {
       font-size: 17px;
+    }
+  }
+
+  /* Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .student-scroll-track {
+      animation: none;
+      transform: none;
+    }
+
+    .student-scroll {
+      overflow-x: auto;
     }
   }
 }

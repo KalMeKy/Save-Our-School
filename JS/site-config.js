@@ -14,14 +14,14 @@ window.SAVE_NUTE_CONFIG = {
   campaignName: "Save Nute",
   schoolName: "Nute Middle High School",
   location: "Milton, New Hampshire",
-  lastUpdated: "",
+  lastUpdated: "12/03/2026",
 
   // FUNDRAISING
   campaignGoal: 10000,
 
   // PLACEHOLDER: Enter a verified total raised.
   // Keep null until contribution records are available.
-  raisedAmount: null,
+  raisedAmount: 500,
 
   // DONATION PLATFORMS
   fundraising: {
@@ -29,7 +29,7 @@ window.SAVE_NUTE_CONFIG = {
       name: "GoFundMe",
       url: "",
       qr: "Images/gofundme.svg",
-      enabled: false,
+      enabled: true,
     },
 
     venmo: {
@@ -43,7 +43,7 @@ window.SAVE_NUTE_CONFIG = {
       name: "PayPal",
       url: "",
       qr: "Images/paypal.svg",
-      enabled: false,
+      enabled: true,
     },
 
     cashapp: {
@@ -56,23 +56,23 @@ window.SAVE_NUTE_CONFIG = {
 
   // FEATURED ANNOUNCEMENT
   announcement: {
-    enabled: false,
-    title: "",
-    message: "",
-    date: "",
-    url: "",
+    enabled: true,
+    title: "Test title",
+    message: "This is a test message for the featured announcement.",
+    date: "12/03/2026",
+    url: "https://example.com",
     linkText: "Learn more",
   },
 
   // CONTACT INFORMATION
   contact: {
-    email: "",
+    email: "save.nute@example.com",
   },
 
   // SOCIAL MEDIA
   social: {
-    facebook: "",
-    instagram: "",
-    tiktok: "",
+    facebook: "facebook.com/SaveNute",
+    instagram: "instagram.com/SaveNute",
+    tiktok: "tiktok.com/@SaveNute",
   },
 };

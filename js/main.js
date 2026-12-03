@@ -5,18 +5,20 @@ document.addEventListener("DOMContentLoaded", () => {
   // MOBILE NAVIGATION
   // =========================================
 
-  const toggle = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".main-nav");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mainNav = document.querySelector(".main-nav");
 
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
 
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute(
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute(
         "aria-label",
-        open ? "Close navigation" : "Open navigation",
+        isOpen ? "Close navigation menu" : "Open navigation menu",
       );
+
+      menuToggle.textContent = isOpen ? "✕" : "☰";
     });
   }
 

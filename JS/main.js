@@ -28,7 +28,10 @@ document.addEventListener("DOMContentLoaded", () => {
     element.textContent = new Date().getFullYear();
   });
 
-  if (!config) return;
+  if (!config) {
+    console.error("SAVE_NUTE_CONFIG was not found. Check site-config.js.");
+    return;
+  }
 
   // =========================================
   // MONEY FORMATTING
@@ -56,13 +59,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-site-text]").forEach((element) => {
     const value = sharedText[element.dataset.siteText];
 
-    if (value) {
+    if (value !== undefined && value !== null && value !== "") {
       element.textContent = value;
     }
   });
 
   // =========================================
-  // SOCIAL MEDIA AND CONTACT LINKS
+  // CONTACT AND SOCIAL LINKS
   // =========================================
 
   const sharedLinks = {
@@ -87,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // FUNDRAISING TOTALS
   // =========================================
 
-  const goal = config.campaignGoal;
+  const goal = Number(config.campaignGoal);
   const raised = config.raisedAmount;
 
   const hasVerifiedTotal =
@@ -112,33 +115,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const track = card.querySelector(".progress-track");
     const fill = track?.querySelector("span");
     const note = card.querySelector("[data-progress-note]");
-    // Update the goal
+
     if (goalElement) {
       goalElement.textContent = money(goal);
     }
 
-    // Update the amount raised
     if (raisedElement) {
       raisedElement.textContent = hasVerifiedTotal
         ? `${money(raised)} raised`
         : "Verified fundraising totals will be shared when contribution records are available.";
     }
 
-    // Update the remaining amount
     if (remainingElement) {
       remainingElement.textContent = hasVerifiedTotal
         ? money(Math.max(0, goal - raised))
         : "Not yet available";
     }
 
-    // Update the progress percentage
     if (progressElement) {
       progressElement.textContent = hasVerifiedTotal
         ? `${percentage.toFixed(1)}%`
         : "Not yet available";
     }
 
-    // Update the progress bar
     if (track) {
       track.hidden = !hasVerifiedTotal;
       track.setAttribute("aria-valuenow", String(percentage));
@@ -148,7 +147,6 @@ document.addEventListener("DOMContentLoaded", () => {
       fill.style.width = `${percentage}%`;
     }
 
-    // Update the progress note
     if (note) {
       note.textContent = hasVerifiedTotal
         ? `Verified progress: ${percentage.toFixed(1)}% of the ${money(goal)} goal.`
@@ -163,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-donation]").forEach((card) => {
     const method = config.fundraising?.[card.dataset.donation];
 
-    if (!method || !method.enabled || !method.url || !method.qr) {
+    if (!method || !method.enabled) {
       card.hidden = true;
       return;
     }
@@ -172,14 +170,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const image = card.querySelector("[data-donation-qr]");
 
     if (link) {
-      link.href = method.url;
-      link.textContent = `Donate with ${method.name}`;
-      link.hidden = false;
+      if (method.url) {
+        link.href = method.url;
+        link.textContent = `Donate with ${method.name}`;
+        link.hidden = false;
+      } else {
+        link.hidden = true;
+      }
     }
 
     if (image) {
-      image.src = method.qr;
-      image.alt = `${method.name} donation QR code`;
+      if (method.qr) {
+        image.src = method.qr;
+        image.alt = `${method.name} donation QR code`;
+        image.hidden = false;
+      } else {
+        image.hidden = true;
+      }
     }
 
     card.hidden = false;
@@ -206,22 +213,29 @@ document.addEventListener("DOMContentLoaded", () => {
       const date = section.querySelector("[data-announcement-date]");
       const link = section.querySelector("[data-announcement-link]");
 
-      if (title) title.textContent = announcement.title;
-      if (message) message.textContent = announcement.message;
+      if (title) {
+        title.textContent = announcement.title || "";
+      }
+
+      if (message) {
+        message.textContent = announcement.message;
+      }
 
       if (date) {
-        date.textContent = announcement.date;
+        date.textContent = announcement.date || "";
         date.hidden = !announcement.date;
       }
 
       if (link) {
         if (announcement.url) {
           link.href = announcement.url;
-          link.textContent = announcement.linkText;
+          link.textContent = announcement.linkText || "Learn more";
           link.hidden = false;
         } else {
           link.hidden = true;
         }
       }
     });
+
+  console.log("Save Nute website configuration loaded successfully.");
 });

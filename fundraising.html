@@ -57,7 +57,7 @@
         <div class="goal-card">
           <div class="goal-numbers">
             <span>Community fundraising goal</span>
-            <strong>$10,000</strong>
+            <strong data-site-value="goal">$10,000</strong>
           </div>
 
           <div
@@ -71,7 +71,7 @@
             <span style="width: 0%"></span>
           </div>
 
-          <p class="small-note">
+          <p class="small-note" data-site-value="raised">
             Verified fundraising totals will be published as contribution
             records become available.
           </p>
@@ -98,17 +98,18 @@
         </div>
 
         <div class="donation-grid">
-          <article class="donation-card">
+          <!-- PLACEHOLDER: Activate only after verifying the GoFundMe account and QR code. -->
+          <article class="donation-card" data-donation="gofundme" hidden>
             <h3>GoFundMe</h3>
             <p>Support the campaign through GoFundMe.</p>
 
             <div class="qr-frame">
-              <img src="Images/gofundme.svg" alt="GoFundMe donation QR code" />
+              <img data-donation-qr alt="GoFundMe donation QR code" />
             </div>
 
             <a
               class="button"
-              href="YOUR_VERIFIED_GOFUNDME_URL"
+              data-donation-link
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -116,17 +117,18 @@
             </a>
           </article>
 
-          <article class="donation-card">
+          <!-- PLACEHOLDER: Activate only after verifying the Venmo account and QR code. -->
+          <article class="donation-card" data-donation="venmo" hidden>
             <h3>Venmo</h3>
             <p>Support the campaign through Venmo.</p>
 
             <div class="qr-frame">
-              <img src="Images/venmo.svg" alt="Venmo donation QR code" />
+              <img data-donation-qr alt="Venmo donation QR code" />
             </div>
 
             <a
               class="button"
-              href="YOUR_VERIFIED_VENMO_URL"
+              data-donation-link
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -134,42 +136,43 @@
             </a>
           </article>
 
-          <article class="donation-card">
-            <h3>Paypal</h3>
-            <p>Support the campaign through Paypal.</p>
+          <!-- PLACEHOLDER: Activate only after verifying the PayPal account and QR code. -->
+          <article class="donation-card" data-donation="paypal" hidden>
+            <h3>PayPal</h3>
+            <p>Support the campaign through PayPal.</p>
 
             <div class="qr-frame">
-              <img src="Images/paypal.svg" alt="Paypal donation QR code" />
+              <img data-donation-qr alt="PayPal donation QR code" />
             </div>
 
             <a
               class="button"
-              href="YOUR_VERIFIED_PAYPAL_URL"
+              data-donation-link
               target="_blank"
               rel="noopener noreferrer"
             >
-              Donate with Paypal
+              Donate with PayPal
             </a>
           </article>
 
-          <article class="donation-card">
-            <h3>Cashapp</h3>
-            <p>Support the campaign through Cashapp.</p>
+          <!-- PLACEHOLDER: Activate only after verifying the Cash App account and QR code. -->
+          <article class="donation-card" data-donation="cashapp" hidden>
+            <h3>Cash App</h3>
+            <p>Support the campaign through Cash App.</p>
 
             <div class="qr-frame">
-              <img src="Images/cashapp.svg" alt="Cashapp donation QR code" />
+              <img data-donation-qr alt="Cash App donation QR code" />
             </div>
 
             <a
               class="button"
-              href="YOUR_VERIFIED_CASHAPP_URL"
+              data-donation-link
               target="_blank"
               rel="noopener noreferrer"
             >
-              Donate with Cashapp
+              Donate with Cash App
             </a>
           </article>
-
         </div>
       </section>
 

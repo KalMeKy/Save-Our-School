@@ -191,51 +191,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
     card.hidden = false;
   });
-
-  // =========================================
-  // FEATURED CAMPAIGN ANNOUNCEMENT
-  // =========================================
-
-  document
-    .querySelectorAll("[data-campaign-announcement]")
-    .forEach((section) => {
-      const announcement = config.announcement;
-
-      if (!announcement?.enabled || !announcement.message) {
-        section.hidden = true;
-        return;
-      }
-
-      section.hidden = false;
-
-      const title = section.querySelector("[data-announcement-title]");
-      const message = section.querySelector("[data-announcement-message]");
-      const date = section.querySelector("[data-announcement-date]");
-      const link = section.querySelector("[data-announcement-link]");
-
-      if (title) {
-        title.textContent = announcement.title || "";
-      }
-
-      if (message) {
-        message.textContent = announcement.message;
-      }
-
-      if (date) {
-        date.textContent = announcement.date || "";
-        date.hidden = !announcement.date;
-      }
-
-      if (link) {
-        if (announcement.url) {
-          link.href = announcement.url;
-          link.textContent = announcement.linkText || "Learn more";
-          link.hidden = false;
-        } else {
-          link.hidden = true;
-        }
-      }
-    });
-
   console.log("Save Nute website configuration loaded successfully.");
 });

@@ -54,16 +54,6 @@ window.SAVE_NUTE_CONFIG = {
     },
   },
 
-  // FEATURED ANNOUNCEMENT
-  announcement: {
-    enabled: true,
-    title: "Test title",
-    message: "This is a test message for the featured announcement.",
-    date: "12/03/2026",
-    url: "https://example.com",
-    linkText: "Learn more",
-  },
-
   // CONTACT INFORMATION
   contact: {
     email: "save.nute@example.com",

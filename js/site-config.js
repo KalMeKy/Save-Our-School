@@ -21,48 +21,47 @@ window.SAVE_NUTE_CONFIG = {
 
   // PLACEHOLDER: Enter a verified total raised.
   // Keep null until contribution records are available.
-  raisedAmount: 5000,
+  raisedAmount: null,
 
   // DONATION PLATFORMS
   fundraising: {
     gofundme: {
       name: "GoFundMe",
-      url: "https://gofundme.com/SaveNute",
+      url: "PLACEHOLDER: Enter a verified GoFundMe URL",
       qr: "Images/gofundme.svg",
       enabled: true,
     },
 
     venmo: {
       name: "Venmo",
-      url: "",
+      url: "PLACEHOLDER: Enter a verified Venmo URL",
       qr: "Images/venmo.svg",
-      enabled: false,
+      enabled: true,
     },
 
     paypal: {
       name: "PayPal",
-      url: "https://paypal.me/SaveNute",
+      url: "PLACEHOLDER: Enter a verified PayPal URL",
       qr: "Images/paypal.svg",
       enabled: true,
     },
 
     cashapp: {
       name: "Cash App",
-      url: "",
+      url: "PLACEHOLDER: Enter a verified Cash App URL",
       qr: "Images/cashapp.svg",
-      enabled: false,
+      enabled: true,
     },
   },
 
   // CONTACT INFORMATION
   contact: {
-    email: "save.nute@example.com",
+    email: "PLACEHOLDER: Enter a verified email address",
   },
-
-  // SOCIAL MEDIA
+  
   social: {
-    facebook: "https://facebook.com/SaveNute",
-    instagram: "https://instagram.com/SaveNute",
-    tiktok: "https://tiktok.com/@SaveNute",
+    facebook: "PLACEHOLDER: Enter a verified Facebook URL",
+    instagram: "PLACEHOLDER: Enter a verified Instagram URL",
+    tiktok: "PLACEHOLDER: Enter a verified TikTok URL",
   },
 };

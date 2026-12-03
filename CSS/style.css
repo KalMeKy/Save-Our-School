@@ -98,10 +98,17 @@ p {
 }
 .main-nav {
   display: flex;
-  gap: clamp(10px, 1.5vw, 22px);
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
   align-items: center;
+  gap: clamp(10px, 1.5vw, 22px);
+  white-space: nowrap;
 }
 .main-nav a {
+  display: inline-block;
+  flex: 0 0 auto;
+  order: 0;
   text-decoration: none;
   font-size: 12px;
   font-weight: 700;

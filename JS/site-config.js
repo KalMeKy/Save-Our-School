@@ -61,8 +61,8 @@ window.SAVE_NUTE_CONFIG = {
 
   // SOCIAL MEDIA
   social: {
-    facebook: "facebook.com/SaveNute",
-    instagram: "instagram.com/SaveNute",
-    tiktok: "tiktok.com/@SaveNute",
+    facebook: "https://facebook.com/SaveNute",
+    instagram: "https://instagram.com/SaveNute",
+    tiktok: "https://tiktok.com/@SaveNute",
   },
 };
